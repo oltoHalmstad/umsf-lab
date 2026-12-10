@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below, together with the associated manuscript."
 type: software
 title: "UMSF Incident Lab: standalone Colab notebook for evidence-aware multisensor analysis"
-version: 1.2.0
-date-released: 2026-10-14
+version: 1.3.0
+date-released: 2026-12-10
 license: MIT
 authors:
   - family-names: Torstensson

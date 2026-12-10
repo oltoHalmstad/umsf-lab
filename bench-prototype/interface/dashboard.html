@@ -24,10 +24,10 @@ main{padding:18px 22px;display:grid;gap:16px;grid-template-columns:minmax(0,2fr)
 .nh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
 .nh b{font-size:18px}.nh small{display:block;color:var(--mu)}
 .badge{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
-.b-ok{background:#0f2f1c;color:#4ade80}.b-warn{background:#3a2a08;color:#fbbf24}.b-crit{background:#3b0f12;color:#f87171}
+.b-ok{background:#0f2f1c;color:#4ade80}.b-unk{background:#1e293b;color:#cbd5e1}.b-warn{background:#3a2a08;color:#fbbf24}.b-crit{background:#3b0f12;color:#f87171}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .pc{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
-.pc.warn{border-color:#6b4a0f}.pc.crit{border-color:#7f1d1d;background:#1c0d11}.pc.off{opacity:.65}
+.pc.warn{border-color:#6b4a0f}.pc.crit{border-color:#7f1d1d;background:#1c0d11}.pc.off{opacity:.65}.pc.unk{border-color:#475569}
 .pulse{display:flex;align-items:baseline;gap:6px}
 .pulse b{font-size:42px;font-variant-numeric:tabular-nums;line-height:1.1}.pulse small{color:var(--mu)}
 .heart{color:#f87171;font-size:20px}
@@ -98,9 +98,10 @@ function evVal(k,v){if(v==null)return'';switch(k){case 0:case 31:return f(v,1)+'
 case 3:return f(v,0)+' Pa';case 4:return f(v,2)+' V';case 5:return f(v,1)+' °C';case 32:return f(v,0)+' bpm'}return''}
 function sev(n){const L=n.latched;if(!n.online&&L)return'crit';if(L&(F.SHOCK|F.PRESS|F.SOS|F.GAS|F.HEAT))return'crit';
 if(!n.online||(L&(F.TILT|F.LOUD)))return'warn';return'ok'}
+const hasHr=p=>p.online&&(p.flags&W.HRV)&&p.hr>0&&!(p.flags&W.SYN);
 function sevP(p){const L=p.latched;if(!p.online&&L)return'crit';if(L&(W.SOS|W.IMPACT))return'crit';
-if(!p.online||(L&W.HRABN))return'warn';return'ok'}
-const badge=s=>s==='crit'?'ALARM':s==='warn'?'ATTENTION':'NORMAL';
+if(!p.online||(L&W.HRABN))return'warn';if(!hasHr(p))return'unk';return'ok'}
+const badge=s=>s==='crit'?'ALARM':s==='warn'?'ATTENTION':s==='unk'?'NO READING':'NORMAL';
 function hrState(p){const C=p.flags;
 if(!(p.sensors&WS.PPG))return['No PPG sensor','off'];
 if(C&W.SYN)return['Simulated value, not measured','sim'];
@@ -175,10 +176,11 @@ document.querySelectorAll('canvas[data-k]').forEach(cv=>spark(cv,(hist[cv.datase
 document.querySelectorAll('canvas[data-p]').forEach(cv=>spark(cv,hist['P'+cv.dataset.p]||[],'#f87171'));
 side(d)}
 function side(d){
-let mot=false,voi=false,sos=false,inc=false,worst='ok',withHr=0;const lines=[],bad=[],rank={ok:0,warn:1,crit:2};
-d.people.forEach(p=>{const sv=sevP(p),L=p.latched;if(rank[sv]>rank[worst])worst=sv;if(sv!=='ok')bad.push(p.name);
-if(p.online&&(p.flags&W.HRV)&&p.hr)withHr++;if(L&W.SOS)sos=true;
+let mot=false,voi=false,sos=false,inc=false,worst='ok',withHr=0;const lines=[],bad=[],unconf=[],rank={ok:0,unk:1,warn:2,crit:3};
+d.people.forEach(p=>{const sv=sevP(p),L=p.latched;if(rank[sv]>rank[worst])worst=sv;if(sv==='unk')unconf.push(p.name);else if(sv!=='ok')bad.push(p.name);
+if(hasHr(p))withHr++;if(L&W.SOS)sos=true;
 const z=`<b>${p.name}</b> (${p.id})`;
+if(sv==='unk')lines.push(`${z}: no valid pulse reading (${hrState(p)[0].toLowerCase()}) — status not confirmed.`);
 if(L&W.SOS)lines.push(`${z}: SOS pressed — the person needs assistance.`);
 if(L&W.IMPACT)lines.push(`${z}: impact or fall detected (${f(p.mx.g,1)} g). Check on the person.`);
 if(L&W.HRABN)lines.push(`${z}: heart rate left the ${d.hrLo}–${d.hrHi} bpm range (recorded ${p.mx.hrMin}–${p.mx.hrMax} bpm).`);
@@ -192,11 +194,13 @@ if(L&F.TILT)lines.push(`${z}: node tilted by ${f(n.tilt,1)}°, the structure may
 if(L&(F.GAS|F.HEAT))lines.push(`${z}: signs of fire — ${[(L&F.GAS)?'smoke or gas':'',(L&F.HEAT)?`heating up to ${f(n.mx.t,1)} °C`:''].filter(Boolean).join(' and ')}.`);
 if(L&F.SOS)lines.push(`${z}: SOS pressed at the node — someone in the zone needs help.`);
 if(!n.online)lines.push(`${z}: link lost ${ago(n.age)} ago. ${L?'Lost after an alarm — the node was probably destroyed.':'Check the node power supply.'}`)});
-const b=$('banner'),total=d.nodes.length+d.people.length;b.className='banner '+(total?worst:'');
+const b=$('banner'),total=d.nodes.length+d.people.length;b.className='banner '+(total&&(d.people.length||worst!=='ok')?worst:'');
 if(!total){$('bt').textContent='Waiting for data';$('bs').textContent='The gateway is running, no node has reported yet'}
 else if(worst==='crit'){$('bt').textContent='ALARM: strike consequences detected';$('bs').textContent='Affected: '+bad.join(', ')}
-else if(worst==='warn'){$('bt').textContent='Attention: abnormal situation';$('bs').textContent='Needs checking: '+bad.join(', ')}
-else{$('bt').textContent='All clear';$('bs').textContent=`All ${total} nodes online · no threats detected`}
+else if(worst==='warn'){$('bt').textContent='Attention: abnormal situation';$('bs').textContent='Needs checking: '+bad.join(', ')+(unconf.length?' · no valid reading: '+unconf.join(', '):'')}
+else if(worst==='unk'){$('bt').textContent='No alarm · personnel status not confirmed';$('bs').textContent=`${unconf.length} of ${d.people.length} wearables without a valid pulse reading: ${unconf.join(', ')}`}
+else if(!d.people.length){$('bt').textContent='No alarm from fixed nodes';$('bs').textContent=`All ${total} nodes online · no wearable reporting, personnel status not monitored`}
+else{$('bt').textContent='No alarm raised';$('bs').textContent=`All ${total} nodes online · ${withHr} of ${d.people.length} wearables with a valid pulse reading`}
 $('life').innerHTML=`<div class="li ${mot?'on':''}"><b>${mot?'●':'○'}</b>Movement</div><div class="li ${voi?'on':''}"><b>${voi?'●':'○'}</b>Voice / knocking</div><div class="li ${sos?'sos':''}"><b>${sos?'●':'○'}</b>SOS</div>`;
 let lc=sos?'<b style="color:#fca5a5">Someone is calling for help.</b>'
 :(mot||voi)?`<b style="color:#7dd3fc">People are likely present in the zone.</b> ${mot?'Motion is detected. ':''}${voi?'Repeated sounds are heard.':''}`
@@ -204,7 +208,7 @@ let lc=sos?'<b style="color:#fca5a5">Someone is calling for help.</b>'
 :'<span class="muted">No one is currently seen or heard in the monitored zones.</span>';
 if(d.people.length)lc+=`<p class="muted" style="margin:10px 0 0">Wearables with a pulse reading: ${withHr} of ${d.people.length}</p>`;
 $('lifec').innerHTML=lc;
-$('assess').innerHTML=lines.length?lines.map(l=>`<p>${l}</p>`).join(''):'<p class="muted">No threats detected. Nodes monitor shocks, blast waves, signs of fire, and the condition of personnel.</p>';
+$('assess').innerHTML=lines.length?lines.map(l=>`<p>${l}</p>`).join(''):'<p class="muted">No alarm raised. The absence of an alarm is not a confirmation of safety: nodes monitor only shocks, blast waves, signs of fire and the personnel wearing a working device.</p>';
 $('ev').innerHTML=d.events.length?d.events.map(e=>{const m=EV[e.k]||['Event '+e.k,'ok'];
 return`<li><time>${clock(e.ago)}</time><div><span class="k ${m[1]}">${m[0]}</span> <small>· ${names[e.n]||e.n} ${evVal(e.k,e.v)}</small></div></li>`}).join('')
 :'<li><div class="muted" style="grid-column:1/-1">No events yet</div></li>'}
