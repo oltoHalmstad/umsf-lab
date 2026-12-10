@@ -51,6 +51,14 @@ abstract: >-
   scenario. Strike attribution only from authoritative external sources; no human data included.
   Not a medical device or certified safety system.
 references:
+  - type: software
+    title: "UMSF Incident Lab"
+    version: 1.2.0
+    doi: 10.5281/zenodo.23380282
+    notes: "Previous version (separate Zenodo record)."
+    authors:
+      - family-names: Prokopovych-Tkachenko
+        given-names: Dmytro
   - type: article
     title: "Evidence-Aware Multisensor Monitoring for Critical Infrastructure Incident Support: System architecture and preliminary verification using synthetic evaluations and bench demonstrations"
     authors:
