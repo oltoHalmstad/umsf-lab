@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.1 — 2026-12-11 (sensitivity over theta; detection-delay ranges)
+
+- `umsf_eval evaluate` also writes `theta_sensitivity.csv`: outcome of the constructed cases of
+  paper Table 4 and the number of flags needed for a group event over theta in {0.2, 0.3, 0.4, 0.5}
+  and m_min in {2, 3, 4}. theta and m_min act on persistent individual flags, which the stream
+  scenarios S1–S4 do not contain, so their effect is shown on these cases.
+- `configuration_comparison.csv` and `runs.csv` add the smallest and largest detection delay of an
+  individual stopped device (`detection_delay_device_min_s`, `detection_delay_device_max_s`); the
+  existing columns and all values are unchanged.
+- One new test; 70 tests in total.
+
 ## 1.3.0 — 2026-12-10 (evaluation extensions)
 
 Additions for the revised SoftwareX paper. The analytical core `umsf_dataset` 1.0.0, the notebook,

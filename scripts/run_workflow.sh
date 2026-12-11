@@ -9,6 +9,7 @@ set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=${1:-"$ROOT/workflow_out"}
 mkdir -p "$OUT"
+OUT=$(cd "$OUT" && pwd)   # absolute, because later steps run from the release folders
 IL="$ROOT/incident-lab"
 AG="$ROOT/agent-lab/umsf-incident-ai-agent"
 

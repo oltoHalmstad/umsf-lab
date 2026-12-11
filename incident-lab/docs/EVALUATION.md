@@ -1,4 +1,4 @@
-# Evaluation of the evidence-state rule (release 1.3.0)
+# Evaluation of the evidence-state rule (releases 1.3.0 and 1.3.1)
 
 This page documents the analyses added in Incident Lab 1.3.0 for the revised SoftwareX paper
 (Table 5 and the sensitivity analysis). Everything here is computed by the `umsf_eval` package,
@@ -53,12 +53,28 @@ not from the rule under test. Metrics:
 * **Coverage error.** |coverage − true sensing fraction of the roster|, mean over site-cutoffs.
 * **Stops detected / detection delay.** For each device that stops (A03; in S3–S4 also the two
   stopped devices), whether and how soon after its last measurement it is no longer shown as current.
+  `detection_delay_s` is the mean per run; `detection_delay_device_min_s` and `_max_s` (1.3.1) give
+  the range over individual stopped devices. For C3 with h ≤ 60 s the scenario means are 30–70 s and
+  the individual delays 10–70 s; for h = 300 s they are 270–310 s and 250–310 s.
 * **Gate errors.** The evidence part of the group gate, n ≥ n_min and n/N ≥ C_min, evaluated per
   site-cutoff with n = devices shown as current, compared with the same gate evaluated with
   n = devices sensing. *False open*: the gate admits a group conclusion that the true coverage would
   not support. *False closed*: the reverse.
 
 The full tables are in `results/evaluation/REPORT.md`, with per-run values in `runs.csv`.
+
+C1 and C2 keep showing the last value of every device that has reported at least once, so a device
+that stops stays "current" for the rest of the run. The extra device of S4 never reports: it is
+absent from C1's denominator, counted as not current by C2 and C3, and has no detection delay.
+
+**theta and m_min (1.3.1).** These parameters act on persistent individual flags, which the
+decision-support module computes and the stream scenarios do not contain. Their effect is shown on
+the constructed cases of paper Table 4 (N = 12, n_min = 6, C_min = 0.70) in
+`theta_sensitivity.csv`: case B stays *insufficient evidence* for every theta and m_min, because
+coverage, not the event condition, decides it; case C stays *no group event*; case A (4 flags among
+10 current devices) is a possible group event for theta ≤ 0.4 and not for theta = 0.5. With all
+twelve devices current, max(m_min, ceil(theta·12)) = 3, 4, 5 and 6 flags are needed for theta = 0.2,
+0.3, 0.4 and 0.5 (m_min = 4 binds only at theta = 0.2).
 
 ## 3. Thresholds: rationale and adaptation
 

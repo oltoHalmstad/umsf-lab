@@ -1,6 +1,6 @@
 # UMSF Incident Lab — standalone Colab notebook
 
-**Release 1.3.0 (notebook of 1.2.0, evaluation package umsf_eval 1.3.0) · Original analytical core 1.0.0 · English · MIT**
+**Release 1.3.1 (notebook of 1.2.0, evaluation package umsf_eval 1.3.1) · Original analytical core 1.0.0 · English · MIT**
 
 An executable research companion for evidence-aware multisensor monitoring. The notebook
 contains its own compressed source, tests and data. Uploading the single `.ipynb` is sufficient;
@@ -63,9 +63,10 @@ cells once and every other code cell alone in its own fresh kernel (reverse orde
 cell is self-sufficient. Rerunning **Run all** reloads the runtime and overwrites the deterministic
 results in `umsf_notebook_runs/project/results/`.
 
-## Evaluation extensions (release 1.3.0)
+## Evaluation extensions (releases 1.3.0 and 1.3.1)
 
-Release 1.3.0 adds the package `umsf_eval` beside the unchanged core (the notebook is unchanged):
+Release 1.3.0 adds the package `umsf_eval` beside the unchanged core (the notebook is unchanged);
+release 1.3.1 adds the sensitivity over θ and m_min and detection-delay ranges:
 
 ```bash
 PYTHONPATH=src python -m umsf_eval evaluate --out results/evaluation    # Table 5 + sensitivity, ~20 s

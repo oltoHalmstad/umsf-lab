@@ -1,7 +1,8 @@
 """Configuration comparison and sensitivity analysis of the evidence-state rule.
 
 Paper: Section 3, "Comparison of configurations on identical streams" (Table 5) and the
-sensitivity analysis over the freshness horizon h and the gate parameters n_min and C_min.
+sensitivity analysis over the freshness horizon h, the gate parameters n_min and C_min, and (on the
+constructed cases of paper Table 4) the event parameters theta and m_min.
 
 Design
 ------
@@ -44,6 +45,9 @@ Metrics per run (device-cutoffs unless stated):
   ``None`` (not detected) if it is shown current until the end.
 * gate errors: the evidence part of the group gate (n >= n_min and n/N >= C_min) evaluated per
   site-cutoff with n = devices shown current, against the same gate with n = devices sensing.
+* theta and m_min (theta_sensitivity.csv): they act on persistent individual flags, which the
+  decision-support module produces and the stream scenarios do not contain, so their effect is
+  shown on the constructed cases of Table 4 (outcome of each case and flags needed at n = 12).
 """
 
 from __future__ import annotations
@@ -61,7 +65,7 @@ from umsf_dataset.summaries import physio_current_state
 from umsf_dataset.synth import incident as inc
 from umsf_dataset.timeutil import from_epoch, to_epoch
 
-from .gate import GateParams, gate_open
+from .gate import GateParams, gate_open, group_outcome, min_flags_required
 
 BASE_SEED = inc.SEED
 N_SEEDS = 5
@@ -236,6 +240,8 @@ def evaluate_run(sc: dict, rows: List[dict], config: str, h: float = DEFAULT_H,
     out["stops_detected"] = sum(x is not None for x in delays)
     det = [x for x in delays if x is not None]
     out["detection_delay_s"] = statistics.fmean(det) if det else None
+    out["detection_delay_min_s"] = min(det) if det else None
+    out["detection_delay_max_s"] = max(det) if det else None
     if gate_grid:
         out["gate"] = {f"{k[0]}|{k[1]}": {"false_open": v[0], "false_closed": v[1]} for k, v in gate_err.items()}
     return out
@@ -273,6 +279,11 @@ def run(outdir: Optional[str] = None, n_seeds: int = N_SEEDS, base_seed: int = B
                 m, sd = _ms(r[k] for r in sel)
                 row[k + "_mean"] = None if m is None else round(m, 4)
                 row[k + "_sd"] = None if sd is None else round(sd, 4)
+            # range over individual stopped devices in all runs (the means above are per run)
+            lo = [r["detection_delay_min_s"] for r in sel if r["detection_delay_min_s"] is not None]
+            hi = [r["detection_delay_max_s"] for r in sel if r["detection_delay_max_s"] is not None]
+            row["detection_delay_device_min_s"] = round(min(lo), 1) if lo else None
+            row["detection_delay_device_max_s"] = round(max(hi), 1) if hi else None
             summary.append(row)
     gate_rows = []
     for name in SCENARIOS:
@@ -287,12 +298,14 @@ def run(outdir: Optional[str] = None, n_seeds: int = N_SEEDS, base_seed: int = B
                                       "h_s": "inf" if h == math.inf else int(h), "n_min": n, "c_min": cm,
                                       "site_cutoffs": sel[0]["site_cutoffs"],
                                       "false_open_mean": round(fo, 2), "false_closed_mean": round(fc, 2)})
-    result = {"seeds": seeds, "scenarios": meta, "summary": summary, "gate": gate_rows,
+    theta_rows = theta_sensitivity()
+    result = {"seeds": seeds, "scenarios": meta, "summary": summary, "gate": gate_rows, "theta": theta_rows,
               "truth_window_s": TRUTH_WINDOW_S, "cutoffs_per_site": len(CUTOFFS_S)}
     if outdir:
         os.makedirs(outdir, exist_ok=True)
         _csv(os.path.join(outdir, "configuration_comparison.csv"), summary)
         _csv(os.path.join(outdir, "gate_sensitivity.csv"), gate_rows)
+        _csv(os.path.join(outdir, "theta_sensitivity.csv"), theta_rows)
         raw_flat = [{k: v for k, v in r.items() if k != "gate"} for r in raw]
         for r in raw_flat:
             r["h_s"] = "inf" if r["h_s"] == math.inf else int(r["h_s"])
@@ -302,6 +315,33 @@ def run(outdir: Optional[str] = None, n_seeds: int = N_SEEDS, base_seed: int = B
         with open(os.path.join(outdir, "REPORT.md"), "w", encoding="utf-8") as f:
             f.write(report(result))
     return result
+
+
+THETA_GRID = {"theta": (0.2, 0.3, 0.4, 0.5), "m_min": (2, 3, 4)}
+THETA_N = 12
+THETA_BASE = GateParams(n_min=6, c_min=0.70)
+THETA_CASES = {"case_A": (10, 4), "case_B": (4, 3), "case_C": (10, 1)}
+
+
+def theta_sensitivity(grid: Optional[dict] = None) -> List[dict]:
+    """Outcome of the Table 4 cases and flags needed for a group event over theta x m_min."""
+    grid = grid or THETA_GRID
+    rows = []
+    for th in grid["theta"]:
+        for mm in grid["m_min"]:
+            p = GateParams(n_min=THETA_BASE.n_min, c_min=THETA_BASE.c_min, m_min=mm, theta=th)
+            row = {"theta": th, "m_min": mm}
+            for k, (n, m) in THETA_CASES.items():
+                row[k] = group_outcome(n, m, THETA_N, p)
+            row["flags_needed_n12"] = min_flags_required(THETA_N, p)
+            rows.append(row)
+    return rows
+
+
+def _range(lo, hi) -> str:
+    if lo is None:
+        return "n/d"
+    return f"{lo:.0f}" if lo == hi else f"{lo:.0f}–{hi:.0f}"
 
 
 def _csv(path: str, rows: List[dict]):
@@ -325,8 +365,8 @@ def report(res: dict) -> str:
          f"receipt-time cutoffs per site. Truth: sensing within the last {res['truth_window_s']} s.", "",
          "## Configuration comparison (mean ± SD over seeds)", "",
          "| Scenario | Config | h (s) | Device-cutoffs | Stale-as-current (check) | False current | Withheld | "
-         "Coverage error | Stops detected | Detection delay (s) |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
+         "Coverage error | Stops detected | Detection delay (s), mean | Detection delay (s), device range |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in res["summary"]:
         L.append(f"| {r['scenario']} | {r['config']} | {r['h_s']} | {r['device_cutoffs_mean']:.0f} | "
                  f"{_fmt(r['stale_as_current_mean'], r['stale_as_current_sd'])} | "
@@ -334,12 +374,25 @@ def report(res: dict) -> str:
                  f"{_fmt(r['withheld_mean'], r['withheld_sd'])} | "
                  f"{_fmt(r['coverage_error_mean'], r['coverage_error_sd'], 3)} | "
                  f"{_fmt(r['stops_detected_mean'], None)}/{_fmt(r['stopped_devices_mean'], None)} | "
-                 f"{_fmt(r['detection_delay_s_mean'], r['detection_delay_s_sd'])} |")
+                 f"{_fmt(r['detection_delay_s_mean'], r['detection_delay_s_sd'])} | "
+                 f"{_range(r['detection_delay_device_min_s'], r['detection_delay_device_max_s'])} |")
     L += ["", "## Evidence part of the group gate (false open / false closed site-cutoffs, mean over seeds)", "",
           "| Scenario | Config | h (s) | n_min | C_min | Site-cutoffs | False open | False closed |",
           "|---|---|---|---|---|---|---|---|"]
     for r in res["gate"]:
         L.append(f"| {r['scenario']} | {r['config']} | {r['h_s']} | {r['n_min']} | {r['c_min']} | "
                  f"{r['site_cutoffs']} | {r['false_open_mean']} | {r['false_closed_mean']} |")
-    L += ["", "n/d: not detected in any run (the stopped device stays shown as current).", ""]
+    L += ["", "## Event part of the group gate: theta and m_min (constructed cases of paper Table 4)", "",
+          "theta and m_min act on persistent individual flags, which are produced by the decision-support "
+          "module and are not part of the stream scenarios above. Their effect is therefore shown on the "
+          f"constructed cases (N = {THETA_N}, n_min = {THETA_BASE.n_min}, C_min = {THETA_BASE.c_min}): the outcome of "
+          "each case and the smallest number of flags that signals a group event when all twelve devices "
+          "are current.", "",
+          "| theta | m_min | Case A (n=10, m=4) | Case B (n=4, m=3) | Case C (n=10, m=1) | Flags needed at n=12 |",
+          "|---|---|---|---|---|---|"]
+    for r in res["theta"]:
+        L.append(f"| {r['theta']} | {r['m_min']} | {r['case_A']} | {r['case_B']} | {r['case_C']} | "
+                 f"{r['flags_needed_n12']} |")
+    L += ["", "n/d: not detected in any run (the stopped device stays shown as current). Device range: "
+          "smallest and largest detection delay of an individual stopped device over all runs.", ""]
     return "\n".join(L)
