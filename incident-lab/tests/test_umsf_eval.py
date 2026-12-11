@@ -24,6 +24,19 @@ class TestGate(unittest.TestCase):
         self.assertEqual(group_outcome(4, 3, 12, P), INSUFFICIENT)
         self.assertEqual(group_outcome(10, 1, 12, P), NO_GROUP_EVENT)
 
+    def test_theta_sensitivity(self):
+        from umsf_eval.evidence_eval import theta_sensitivity
+        rows = {(r["theta"], r["m_min"]): r for r in theta_sensitivity()}
+        self.assertEqual(len(rows), 12)
+        for r in rows.values():
+            # coverage, not theta, decides case B; case A has 4 flags of 10
+            self.assertEqual(r["case_B"], INSUFFICIENT)
+            self.assertEqual(r["case_C"], NO_GROUP_EVENT if r["m_min"] > 1 else r["case_C"])
+        self.assertEqual(rows[(0.3, 3)]["case_A"], GROUP_EVENT)
+        self.assertEqual(rows[(0.3, 3)]["flags_needed_n12"], 4)
+        self.assertEqual(rows[(0.5, 3)]["case_A"], NO_GROUP_EVENT)
+        self.assertEqual(rows[(0.5, 2)]["flags_needed_n12"], 6)
+
     def test_no_roster(self):
         self.assertEqual(group_outcome(0, 0, 0, P), NO_ROSTER)
         self.assertEqual(group_outcome(3, 1, None, P), NO_ROSTER)

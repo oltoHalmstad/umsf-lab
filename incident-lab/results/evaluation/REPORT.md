@@ -4,36 +4,36 @@ Seeds: 20261014, 20261015, 20261016, 20261017, 20261018. Cutoffs: 30 one-minute 
 
 ## Configuration comparison (mean ± SD over seeds)
 
-| Scenario | Config | h (s) | Device-cutoffs | Stale-as-current (check) | False current | Withheld | Coverage error | Stops detected | Detection delay (s) |
-|---|---|---|---|---|---|---|---|---|---|
-| S1 | C1 | inf | 360 | 27.0 | 22.0 | 0.0 | 0.061 | 0.0/1.0 | n/d |
-| S1 | C2 | inf | 360 | 27.0 | 22.0 | 0.0 | 0.061 | 0.0/1.0 | n/d |
-| S1 | C3 | 20 | 360 | 0.0 | 0.0 | 6.0 | 0.017 | 1.0/1.0 | 70.0 |
-| S1 | C3 | 30 | 360 | 0.0 | 0.0 | 6.0 | 0.017 | 1.0/1.0 | 70.0 |
-| S1 | C3 | 60 | 360 | 0.0 | 0.0 | 5.0 | 0.014 | 1.0/1.0 | 70.0 |
-| S1 | C3 | 120 | 360 | 2.0 | 1.0 | 4.0 | 0.014 | 1.0/1.0 | 130.0 |
-| S1 | C3 | 300 | 360 | 8.0 | 4.0 | 1.0 | 0.014 | 1.0/1.0 | 310.0 |
-| S2 | C1 | inf | 360 | 51.0 ± 8.2 | 22.0 | 0.0 | 0.061 | 0.0/1.0 | n/d |
-| S2 | C2 | inf | 360 | 51.0 ± 8.2 | 22.0 | 0.0 | 0.061 | 0.0/1.0 | n/d |
-| S2 | C3 | 20 | 360 | 0.0 | 0.0 | 29.6 ± 8.8 | 0.082 ± 0.024 | 1.0/1.0 | 70.0 |
-| S2 | C3 | 30 | 360 | 0.0 | 0.0 | 29.6 ± 8.8 | 0.082 ± 0.024 | 1.0/1.0 | 70.0 |
-| S2 | C3 | 60 | 360 | 0.0 | 0.0 | 29.0 ± 8.2 | 0.081 ± 0.023 | 1.0/1.0 | 70.0 |
-| S2 | C3 | 120 | 360 | 4.2 ± 1.1 | 1.0 | 25.8 ± 7.1 | 0.074 ± 0.020 | 1.0/1.0 | 130.0 |
-| S2 | C3 | 300 | 360 | 16.8 ± 4.4 | 4.0 | 16.2 ± 3.8 | 0.056 ± 0.011 | 1.0/1.0 | 310.0 |
-| S3 | C1 | inf | 360 | 75.0 ± 8.2 | 64.0 | 0.0 | 0.178 | 0.0/3.0 | n/d |
-| S3 | C2 | inf | 360 | 75.0 ± 8.2 | 64.0 | 0.0 | 0.178 | 0.0/3.0 | n/d |
-| S3 | C3 | 20 | 360 | 0.0 | 0.0 | 11.6 ± 8.8 | 0.032 ± 0.024 | 3.0/3.0 | 30.0 |
-| S3 | C3 | 30 | 360 | 0.0 | 0.0 | 11.6 ± 8.8 | 0.032 ± 0.024 | 3.0/3.0 | 30.0 |
-| S3 | C3 | 60 | 360 | 0.0 | 0.0 | 11.0 ± 8.2 | 0.031 ± 0.023 | 3.0/3.0 | 30.0 |
-| S3 | C3 | 120 | 360 | 4.2 ± 1.1 | 1.0 | 7.8 ± 7.1 | 0.024 ± 0.020 | 3.0/3.0 | 90.0 |
-| S3 | C3 | 300 | 360 | 16.8 ± 4.4 | 10.0 | 4.2 ± 3.8 | 0.039 ± 0.011 | 3.0/3.0 | 270.0 |
-| S4 | C1 | inf | 390 | 75.0 ± 8.2 | 64.0 | 0.0 | 0.234 ± 0.011 | 0.0/3.0 | n/d |
-| S4 | C2 | inf | 390 | 75.0 ± 8.2 | 64.0 | 0.0 | 0.163 ± 0.011 | 0.0/3.0 | n/d |
-| S4 | C3 | 20 | 390 | 0.0 | 0.0 | 11.6 ± 8.8 | 0.029 ± 0.022 | 3.0/3.0 | 30.0 |
-| S4 | C3 | 30 | 390 | 0.0 | 0.0 | 11.6 ± 8.8 | 0.029 ± 0.022 | 3.0/3.0 | 30.0 |
-| S4 | C3 | 60 | 390 | 0.0 | 0.0 | 11.0 ± 8.2 | 0.028 ± 0.021 | 3.0/3.0 | 30.0 |
-| S4 | C3 | 120 | 390 | 4.2 ± 1.1 | 1.0 | 7.8 ± 7.1 | 0.022 ± 0.018 | 3.0/3.0 | 90.0 |
-| S4 | C3 | 300 | 390 | 16.8 ± 4.4 | 10.0 | 4.2 ± 3.8 | 0.036 ± 0.009 | 3.0/3.0 | 270.0 |
+| Scenario | Config | h (s) | Device-cutoffs | Stale-as-current (check) | False current | Withheld | Coverage error | Stops detected | Detection delay (s), mean | Detection delay (s), device range |
+|---|---|---|---|---|---|---|---|---|---|---|
+| S1 | C1 | inf | 360 | 27.0 | 22.0 | 0.0 | 0.061 | 0.0/1.0 | n/d | n/d |
+| S1 | C2 | inf | 360 | 27.0 | 22.0 | 0.0 | 0.061 | 0.0/1.0 | n/d | n/d |
+| S1 | C3 | 20 | 360 | 0.0 | 0.0 | 6.0 | 0.017 | 1.0/1.0 | 70.0 | 70 |
+| S1 | C3 | 30 | 360 | 0.0 | 0.0 | 6.0 | 0.017 | 1.0/1.0 | 70.0 | 70 |
+| S1 | C3 | 60 | 360 | 0.0 | 0.0 | 5.0 | 0.014 | 1.0/1.0 | 70.0 | 70 |
+| S1 | C3 | 120 | 360 | 2.0 | 1.0 | 4.0 | 0.014 | 1.0/1.0 | 130.0 | 130 |
+| S1 | C3 | 300 | 360 | 8.0 | 4.0 | 1.0 | 0.014 | 1.0/1.0 | 310.0 | 310 |
+| S2 | C1 | inf | 360 | 51.0 ± 8.2 | 22.0 | 0.0 | 0.061 | 0.0/1.0 | n/d | n/d |
+| S2 | C2 | inf | 360 | 51.0 ± 8.2 | 22.0 | 0.0 | 0.061 | 0.0/1.0 | n/d | n/d |
+| S2 | C3 | 20 | 360 | 0.0 | 0.0 | 29.6 ± 8.8 | 0.082 ± 0.024 | 1.0/1.0 | 70.0 | 70 |
+| S2 | C3 | 30 | 360 | 0.0 | 0.0 | 29.6 ± 8.8 | 0.082 ± 0.024 | 1.0/1.0 | 70.0 | 70 |
+| S2 | C3 | 60 | 360 | 0.0 | 0.0 | 29.0 ± 8.2 | 0.081 ± 0.023 | 1.0/1.0 | 70.0 | 70 |
+| S2 | C3 | 120 | 360 | 4.2 ± 1.1 | 1.0 | 25.8 ± 7.1 | 0.074 ± 0.020 | 1.0/1.0 | 130.0 | 130 |
+| S2 | C3 | 300 | 360 | 16.8 ± 4.4 | 4.0 | 16.2 ± 3.8 | 0.056 ± 0.011 | 1.0/1.0 | 310.0 | 310 |
+| S3 | C1 | inf | 360 | 75.0 ± 8.2 | 64.0 | 0.0 | 0.178 | 0.0/3.0 | n/d | n/d |
+| S3 | C2 | inf | 360 | 75.0 ± 8.2 | 64.0 | 0.0 | 0.178 | 0.0/3.0 | n/d | n/d |
+| S3 | C3 | 20 | 360 | 0.0 | 0.0 | 11.6 ± 8.8 | 0.032 ± 0.024 | 3.0/3.0 | 30.0 | 10–70 |
+| S3 | C3 | 30 | 360 | 0.0 | 0.0 | 11.6 ± 8.8 | 0.032 ± 0.024 | 3.0/3.0 | 30.0 | 10–70 |
+| S3 | C3 | 60 | 360 | 0.0 | 0.0 | 11.0 ± 8.2 | 0.031 ± 0.023 | 3.0/3.0 | 30.0 | 10–70 |
+| S3 | C3 | 120 | 360 | 4.2 ± 1.1 | 1.0 | 7.8 ± 7.1 | 0.024 ± 0.020 | 3.0/3.0 | 90.0 | 70–130 |
+| S3 | C3 | 300 | 360 | 16.8 ± 4.4 | 10.0 | 4.2 ± 3.8 | 0.039 ± 0.011 | 3.0/3.0 | 270.0 | 250–310 |
+| S4 | C1 | inf | 390 | 75.0 ± 8.2 | 64.0 | 0.0 | 0.234 ± 0.011 | 0.0/3.0 | n/d | n/d |
+| S4 | C2 | inf | 390 | 75.0 ± 8.2 | 64.0 | 0.0 | 0.163 ± 0.011 | 0.0/3.0 | n/d | n/d |
+| S4 | C3 | 20 | 390 | 0.0 | 0.0 | 11.6 ± 8.8 | 0.029 ± 0.022 | 3.0/3.0 | 30.0 | 10–70 |
+| S4 | C3 | 30 | 390 | 0.0 | 0.0 | 11.6 ± 8.8 | 0.029 ± 0.022 | 3.0/3.0 | 30.0 | 10–70 |
+| S4 | C3 | 60 | 390 | 0.0 | 0.0 | 11.0 ± 8.2 | 0.028 ± 0.021 | 3.0/3.0 | 30.0 | 10–70 |
+| S4 | C3 | 120 | 390 | 4.2 ± 1.1 | 1.0 | 7.8 ± 7.1 | 0.022 ± 0.018 | 3.0/3.0 | 90.0 | 70–130 |
+| S4 | C3 | 300 | 390 | 16.8 ± 4.4 | 10.0 | 4.2 ± 3.8 | 0.036 ± 0.009 | 3.0/3.0 | 270.0 | 250–310 |
 
 ## Evidence part of the group gate (false open / false closed site-cutoffs, mean over seeds)
 
@@ -292,4 +292,23 @@ Seeds: 20261014, 20261015, 20261016, 20261017, 20261018. Cutoffs: 30 one-minute 
 | S4 | C3 | 300 | 5 | 0.7 | 60 | 3.0 | 0.4 |
 | S4 | C3 | 300 | 5 | 0.9 | 60 | 2.2 | 0.0 |
 
-n/d: not detected in any run (the stopped device stays shown as current).
+## Event part of the group gate: theta and m_min (constructed cases of paper Table 4)
+
+theta and m_min act on persistent individual flags, which are produced by the decision-support module and are not part of the stream scenarios above. Their effect is therefore shown on the constructed cases (N = 12, n_min = 6, C_min = 0.7): the outcome of each case and the smallest number of flags that signals a group event when all twelve devices are current.
+
+| theta | m_min | Case A (n=10, m=4) | Case B (n=4, m=3) | Case C (n=10, m=1) | Flags needed at n=12 |
+|---|---|---|---|---|---|
+| 0.2 | 2 | possible_group_event | insufficient_group_evidence | no_group_event_under_adequate_coverage | 3 |
+| 0.2 | 3 | possible_group_event | insufficient_group_evidence | no_group_event_under_adequate_coverage | 3 |
+| 0.2 | 4 | possible_group_event | insufficient_group_evidence | no_group_event_under_adequate_coverage | 4 |
+| 0.3 | 2 | possible_group_event | insufficient_group_evidence | no_group_event_under_adequate_coverage | 4 |
+| 0.3 | 3 | possible_group_event | insufficient_group_evidence | no_group_event_under_adequate_coverage | 4 |
+| 0.3 | 4 | possible_group_event | insufficient_group_evidence | no_group_event_under_adequate_coverage | 4 |
+| 0.4 | 2 | possible_group_event | insufficient_group_evidence | no_group_event_under_adequate_coverage | 5 |
+| 0.4 | 3 | possible_group_event | insufficient_group_evidence | no_group_event_under_adequate_coverage | 5 |
+| 0.4 | 4 | possible_group_event | insufficient_group_evidence | no_group_event_under_adequate_coverage | 5 |
+| 0.5 | 2 | no_group_event_under_adequate_coverage | insufficient_group_evidence | no_group_event_under_adequate_coverage | 6 |
+| 0.5 | 3 | no_group_event_under_adequate_coverage | insufficient_group_evidence | no_group_event_under_adequate_coverage | 6 |
+| 0.5 | 4 | no_group_event_under_adequate_coverage | insufficient_group_evidence | no_group_event_under_adequate_coverage | 6 |
+
+n/d: not detected in any run (the stopped device stays shown as current). Device range: smallest and largest detection delay of an individual stopped device over all runs.

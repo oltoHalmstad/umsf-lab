@@ -1,4 +1,4 @@
-"""UMSF Incident Lab evaluation extensions (release 1.3.0).
+"""UMSF Incident Lab evaluation extensions (releases 1.3.0 and 1.3.1).
 
 Additive package next to the unchanged ``umsf_dataset`` 1.0.0 core. It adds
 
@@ -16,4 +16,4 @@ reference reproduction (``python -m umsf_dataset reproduce``) are unaffected.
 Research software only. All inputs are synthetic.
 """
 
-__version__ = "1.3.0"
+__version__ = "1.3.1"
