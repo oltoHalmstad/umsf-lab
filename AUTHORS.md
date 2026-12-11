@@ -15,7 +15,8 @@ UMSF Incident Lab was developed by the following authors. Roles follow the CRedi
 
 | Release | Folder | DOI |
 |---|---|---|
-| UMSF Incident Lab 1.3.0 | `incident-lab/` | [10.5281/zenodo.25098910](https://doi.org/10.5281/zenodo.25098910) |
+| UMSF Incident Lab 1.3.1 | `incident-lab/` | [10.5281/zenodo.25102860](https://doi.org/10.5281/zenodo.25102860) |
+| UMSF Incident Lab 1.3.0 | `incident-lab/` (earlier version) | [10.5281/zenodo.25098910](https://doi.org/10.5281/zenodo.25098910) |
 | UMSF Incident Lab 1.2.0 | `incident-lab/` (earlier version) | [10.5281/zenodo.23380282](https://doi.org/10.5281/zenodo.23380282) |
 | UMSF Incident AI Agent Lab 1.2.0 | `agent-lab/` | [10.5281/zenodo.23380523](https://doi.org/10.5281/zenodo.23380523) |
 | UMSF Firmware Lab 1.2.0 | `firmware-lab/` | [10.5281/zenodo.23380409](https://doi.org/10.5281/zenodo.23380409) |
