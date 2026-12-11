@@ -1,6 +1,6 @@
 # UMSF Bench Prototype: ESP32 sensor firmware and local monitoring interface
 
-Version 1.0.0 · MIT License · part of the UMSF Incident Lab project
+Version 1.1.0 · MIT License · part of the UMSF Incident Lab project
 
 This archive contains the source code of the ESP32 bench prototype that was used in the
 UMSF project (University of Customs and Finance, Dnipro) to define the record fields,
@@ -16,7 +16,7 @@ uncalibrated. This is not a medical device and not a certified safety system.
 ## Contents
 
 ```
-UMSF_Bench_Prototype_v1.0.0/
+UMSF_Bench_Prototype_v1.1.0/
 ├── README.md                  this file
 ├── LICENSE                    MIT
 ├── CITATION.cff               citation metadata
@@ -37,7 +37,8 @@ UMSF_Bench_Prototype_v1.0.0/
 └── docs/
     ├── HARDWARE.md            components, pin assignment, wiring
     ├── PROTOCOL.md            ESP-NOW packet formats, flag bits, HTTP API, serial log formats
-    └── figures/               screen captures of the dashboard (idle state)
+    └── figures/               screen captures of the dashboard (bench run, idle state) and of the
+                               v1.1.0 dashboard served by the simulator (four scenarios, synthetic data)
 ```
 
 ## System overview

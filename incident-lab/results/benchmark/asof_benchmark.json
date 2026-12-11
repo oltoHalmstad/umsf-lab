@@ -1,0 +1,82 @@
+{
+ "rows": [
+  {
+   "records": 2024,
+   "repeats": 3,
+   "states_identical": true,
+   "ingest_s_mean": 0.1927,
+   "ingest_s_sd": 0.002,
+   "scan_query_s_mean": 0.0417,
+   "scan_query_s_sd": 0.0013,
+   "index_build_s_mean": 0.0014,
+   "index_build_s_sd": 0.0002,
+   "indexed_query_s_mean": 0.0003,
+   "indexed_query_s_sd": 0.0,
+   "db_mb": 1.6
+  },
+  {
+   "records": 20000,
+   "repeats": 3,
+   "states_identical": true,
+   "ingest_s_mean": 1.9515,
+   "ingest_s_sd": 0.0298,
+   "scan_query_s_mean": 0.431,
+   "scan_query_s_sd": 0.0092,
+   "index_build_s_mean": 0.0136,
+   "index_build_s_sd": 0.0038,
+   "indexed_query_s_mean": 0.0005,
+   "indexed_query_s_sd": 0.0001,
+   "db_mb": 15.3
+  },
+  {
+   "records": 50000,
+   "repeats": 3,
+   "states_identical": true,
+   "ingest_s_mean": 4.9752,
+   "ingest_s_sd": 0.0742,
+   "scan_query_s_mean": 1.0792,
+   "scan_query_s_sd": 0.0275,
+   "index_build_s_mean": 0.0324,
+   "index_build_s_sd": 0.0023,
+   "indexed_query_s_mean": 0.0005,
+   "indexed_query_s_sd": 0.0001,
+   "db_mb": 38.3
+  },
+  {
+   "records": 100000,
+   "repeats": 3,
+   "states_identical": true,
+   "ingest_s_mean": 9.9656,
+   "ingest_s_sd": 0.1121,
+   "scan_query_s_mean": 2.1755,
+   "scan_query_s_sd": 0.0712,
+   "index_build_s_mean": 0.0684,
+   "index_build_s_sd": 0.0085,
+   "indexed_query_s_mean": 0.0005,
+   "indexed_query_s_sd": 0.0,
+   "db_mb": 76.5
+  },
+  {
+   "records": 200000,
+   "repeats": 3,
+   "states_identical": true,
+   "ingest_s_mean": 20.0273,
+   "ingest_s_sd": 0.1421,
+   "scan_query_s_mean": 4.4621,
+   "scan_query_s_sd": 0.065,
+   "index_build_s_mean": 0.223,
+   "index_build_s_sd": 0.0102,
+   "indexed_query_s_mean": 0.0006,
+   "indexed_query_s_sd": 0.0001,
+   "db_mb": 153.0
+  }
+ ],
+ "environment": {
+  "python": "3.13.18",
+  "sqlite": "3.53.1",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "cpus": 4,
+  "peak_rss_mb": 517.1
+ }
+}

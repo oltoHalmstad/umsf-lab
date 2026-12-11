@@ -19,6 +19,12 @@ contact:
     affiliation: "Halmstad University"
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25098910
+    description: "UMSF Incident Lab v1.3.0 (new record; new version of 10.5281/zenodo.23380282)"
+  - type: doi
+    value: 10.5281/zenodo.25098261
+    description: "UMSF Bench Prototype v1.1.0 (new record; new version of 10.5281/zenodo.23542153)"
+  - type: doi
     value: 10.5281/zenodo.23380282
     description: "UMSF Incident Lab v1.2.0"
   - type: doi

@@ -1,0 +1,162 @@
+[
+ {
+  "scenario": "S1",
+  "seed": 20261014
+ },
+ {
+  "scenario": "S2",
+  "seed": 20261014,
+  "outage_gateway": "AG1"
+ },
+ {
+  "scenario": "S3",
+  "seed": 20261014,
+  "outage_gateway": "AG1",
+  "stopped_devices": [
+   "A01",
+   "A02"
+  ]
+ },
+ {
+  "scenario": "S4",
+  "seed": 20261014,
+  "outage_gateway": "AG1",
+  "stopped_devices": [
+   "A01",
+   "A02"
+  ],
+  "silent_device": {
+   "device_id": "X01",
+   "site_id": "SITE-A",
+   "zone_id": "A-Z2"
+  }
+ },
+ {
+  "scenario": "S1",
+  "seed": 20261015
+ },
+ {
+  "scenario": "S2",
+  "seed": 20261015,
+  "outage_gateway": "AG1"
+ },
+ {
+  "scenario": "S3",
+  "seed": 20261015,
+  "outage_gateway": "AG1",
+  "stopped_devices": [
+   "A01",
+   "A02"
+  ]
+ },
+ {
+  "scenario": "S4",
+  "seed": 20261015,
+  "outage_gateway": "AG1",
+  "stopped_devices": [
+   "A01",
+   "A02"
+  ],
+  "silent_device": {
+   "device_id": "X01",
+   "site_id": "SITE-B",
+   "zone_id": "B-Z2"
+  }
+ },
+ {
+  "scenario": "S1",
+  "seed": 20261016
+ },
+ {
+  "scenario": "S2",
+  "seed": 20261016,
+  "outage_gateway": "BG2"
+ },
+ {
+  "scenario": "S3",
+  "seed": 20261016,
+  "outage_gateway": "BG2",
+  "stopped_devices": [
+   "B04",
+   "B05"
+  ]
+ },
+ {
+  "scenario": "S4",
+  "seed": 20261016,
+  "outage_gateway": "BG2",
+  "stopped_devices": [
+   "B04",
+   "B05"
+  ],
+  "silent_device": {
+   "device_id": "X01",
+   "site_id": "SITE-B",
+   "zone_id": "B-Z1"
+  }
+ },
+ {
+  "scenario": "S1",
+  "seed": 20261017
+ },
+ {
+  "scenario": "S2",
+  "seed": 20261017,
+  "outage_gateway": "AG2"
+ },
+ {
+  "scenario": "S3",
+  "seed": 20261017,
+  "outage_gateway": "AG2",
+  "stopped_devices": [
+   "A05",
+   "A06"
+  ]
+ },
+ {
+  "scenario": "S4",
+  "seed": 20261017,
+  "outage_gateway": "AG2",
+  "stopped_devices": [
+   "A05",
+   "A06"
+  ],
+  "silent_device": {
+   "device_id": "X01",
+   "site_id": "SITE-A",
+   "zone_id": "A-Z2"
+  }
+ },
+ {
+  "scenario": "S1",
+  "seed": 20261018
+ },
+ {
+  "scenario": "S2",
+  "seed": 20261018,
+  "outage_gateway": "BG2"
+ },
+ {
+  "scenario": "S3",
+  "seed": 20261018,
+  "outage_gateway": "BG2",
+  "stopped_devices": [
+   "B04",
+   "B06"
+  ]
+ },
+ {
+  "scenario": "S4",
+  "seed": 20261018,
+  "outage_gateway": "BG2",
+  "stopped_devices": [
+   "B04",
+   "B06"
+  ],
+  "silent_device": {
+   "device_id": "X01",
+   "site_id": "SITE-A",
+   "zone_id": "A-Z1"
+  }
+ }
+]
