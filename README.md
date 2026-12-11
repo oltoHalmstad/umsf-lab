@@ -2,7 +2,7 @@
 
 Evidence-aware replay of multisensor incident streams and rule-based decision support for the first hours after a missile strike on a critical infrastructure facility.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23380282.svg)](https://doi.org/10.5281/zenodo.23380282)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25098910.svg)](https://doi.org/10.5281/zenodo.25098910)
 ![Version](https://img.shields.io/badge/version-1.3.0-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
@@ -20,10 +20,10 @@ Evidence-aware replay of multisensor incident streams and rule-based decision su
 
 | Folder | Release | Zenodo DOI | Role |
 |---|---|---|---|
-| [`incident-lab/`](incident-lab/) | UMSF Incident Lab 1.3.0 (`umsf_dataset` 1.0.0, `umsf_eval` 1.3.0) | [10.5281/zenodo.23380282](https://doi.org/10.5281/zenodo.23380282) | **Core**: evidence-aware replay, SQLite store, CSV/JSONL export with SHA-256 manifest, evaluation of evidence-state rules |
+| [`incident-lab/`](incident-lab/) | UMSF Incident Lab 1.3.0 (`umsf_dataset` 1.0.0, `umsf_eval` 1.3.0) | [10.5281/zenodo.25098910](https://doi.org/10.5281/zenodo.25098910) (1.2.0: [10.5281/zenodo.23380282](https://doi.org/10.5281/zenodo.23380282)) | **Core**: evidence-aware replay, SQLite store, CSV/JSONL export with SHA-256 manifest, evaluation of evidence-state rules |
 | [`agent-lab/`](agent-lab/) | UMSF Incident AI Agent Lab 1.2.0 (`umsf_agent` 1.0.0) | [10.5281/zenodo.23380523](https://doi.org/10.5281/zenodo.23380523) | Optional downstream module: deterministic decision support that reads the Incident Lab dataset directory |
 | [`firmware-lab/`](firmware-lab/) | UMSF Firmware Lab 1.2.0 (firmware 1.0.0) | [10.5281/zenodo.23380409](https://doi.org/10.5281/zenodo.23380409) | Host-side native tests and protocol vectors for the reference node firmware |
-| [`bench-prototype/`](bench-prototype/) | UMSF Bench Prototype 1.1.0 | [10.5281/zenodo.23542153](https://doi.org/10.5281/zenodo.23542153) | ESP32 bench firmware and local dashboard (provenance only; not part of the verified releases) |
+| [`bench-prototype/`](bench-prototype/) | UMSF Bench Prototype 1.1.0 | [10.5281/zenodo.25098261](https://doi.org/10.5281/zenodo.25098261) (1.0.0: [10.5281/zenodo.23542153](https://doi.org/10.5281/zenodo.23542153)) | ESP32 bench firmware and local dashboard (provenance only; not part of the verified releases) |
 
 Each folder is a copy of its Zenodo archive. Incident Lab 1.3.0 and Bench Prototype 1.1.0 are new versions of the records above (see their CHANGELOG.md). How the releases fit together and the complete workflow from records to approved decisions are described in [`docs/WORKFLOW.md`](docs/WORKFLOW.md); validation status and security limits in [`docs/VALIDATION_AND_SECURITY.md`](docs/VALIDATION_AND_SECURITY.md). It contains its own README, LICENSE, CITATION.cff, CHANGELOG, `docs/` and a `SHA256SUMS.txt` inventory, which you can check with `sha256sum -c SHA256SUMS.txt` inside the folder.
 
@@ -98,7 +98,7 @@ Saltanat Adilzhanova, Olga Torstensson, Dmytro Prokopovych-Tkachenko, Mariia Tyk
 
 ## Citation
 
-If you use this software, please cite the archived release (see also [`CITATION.cff`](CITATION.cff)):
+If you use this software, please cite the archived release (see also [`CITATION.cff`](CITATION.cff)). Version 1.3.0 of Incident Lab is archived at https://doi.org/10.5281/zenodo.25098910 and version 1.1.0 of the bench prototype at https://doi.org/10.5281/zenodo.25098261, as new records linked to the earlier versions; cite them with the creators shown on the records. The earlier versions are:
 
 > D. Prokopovych-Tkachenko, UMSF Incident Lab: A Self-Contained Reproducible Notebook for Evidence-Aware Multisensor Monitoring in Critical Infrastructure Incident Support, version 1.2.0 [Software], Zenodo, 2026. https://doi.org/10.5281/zenodo.23380282
 
